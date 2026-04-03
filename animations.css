@@ -1,0 +1,176 @@
+/* =========================
+REVEAL AL HACER SCROLL
+========================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(60px) scale(.98);
+  filter: blur(6px);
+  transition: all .8s cubic-bezier(.22,.61,.36,1);
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+
+/* =========================
+NAV UNDERLINE ANIMADO
+========================= */
+
+nav a {
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--primary);
+  transition: width .35s ease;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+
+/* =========================
+BOTONES CON EFECTO GLOW
+========================= */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:hover {
+  box-shadow: 0 0 20px var(--primary);
+}
+
+
+/* sweep de luz */
+.btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255,255,255,.3),
+    transparent
+  );
+
+  transform: translateX(-100%);
+  transition: transform .8s ease;
+}
+
+.btn:hover::after {
+  transform: translateX(100%);
+}
+
+
+/* =========================
+PORTFOLIO CINEMÁTICO
+========================= */
+
+.portfolio-item img {
+  transition: transform .8s ease;
+}
+
+.portfolio-item:hover img {
+  transform: scale(1.1);
+}
+
+.portfolio-overlay {
+  transition: opacity .4s ease;
+}
+
+
+/* =========================
+CARDS MICROINTERACTION
+========================= */
+
+.card {
+  transition: transform .3s ease,
+              box-shadow .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,.3);
+}
+
+/* =========================
+FONDO TECNOLÓGICO
+========================= */
+
+.tech-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background:
+    radial-gradient(circle at 20% 20%, rgba(56,189,248,0.08), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(56,189,248,0.05), transparent 40%),
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+  background-size:
+    100% 100%,
+    100% 100%,
+    60px 60px,
+    60px 60px;
+
+  animation: techMove 20s linear infinite;
+}
+
+@keyframes techMove {
+
+  from {
+    background-position: 
+      0 0,
+      0 0,
+      0 0,
+      0 0;
+  }
+
+  to {
+    background-position:
+      0 0,
+      0 0,
+      60px 60px,
+      60px 60px;
+  }
+
+}
+
+.hero-image img {
+
+  animation: floatLaptop 6s ease-in-out infinite;
+
+}
+
+@keyframes floatLaptop {
+
+  0%{
+    transform: translateY(0px);
+  }
+
+  50%{
+    transform: translateY(-10px);
+  }
+
+  100%{
+    transform: translateY(0px);
+  }
+
+}
